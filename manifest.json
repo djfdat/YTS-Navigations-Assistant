@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "YTS Navigation Assistant",
+  "version": "1.0.0",
+  "description": "Navigate YTS movie browse pages using Left and Right arrow keys.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.yts.pw/browse-movies*",
+        "*://*.yts.gg/browse-movies*",
+        "*://*.yts.bz/browse-movies*",
+        "*://*.yts.lt/browse-movies*",
+        "*://*.yts.mx/browse-movies*",
+        "*://*.yts.am/browse-movies*",
+        "*://*.yts.ag/browse-movies*"
+      ],
+      "js": [
+        "content/pagination.js",
+        "content/content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "{9e4a7c21-5b3d-4f88-a162-7759a0b4c901}",
+      "strict_min_version": "109.0"
+    }
+  }
+}
