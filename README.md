@@ -45,6 +45,8 @@ YTS-Navigations-Assistant/
 │   ├── icon-32.png
 │   ├── icon-48.png
 │   └── icon-128.png
+├── scripts/
+│   └── package.py           # Reproducible distribution packager (Chrome .zip & Firefox .xpi)
 ├── tests/
 │   ├── pagination.test.cjs  # Dependency-free Node unit tests
 │   └── fixtures/
@@ -66,3 +68,19 @@ python3 -m json.tool manifest.json > /dev/null
 ```
 
 For manual browser verification without contacting YTS, serve the repository locally (e.g. `python3 -m http.server 8765`) and open `http://localhost:8765/tests/fixtures/browse.html`.
+
+---
+
+## Packaging & Distribution
+
+Build deterministic, store-ready distribution packages using Python 3 (no external dependencies):
+
+```sh
+python3 scripts/package.py
+```
+
+This validates `manifest.json` and referenced assets, excludes development/test files, and writes the following artifacts to `dist/`:
+
+- `yts-navigation-assistant-v<version>-chrome.zip` — Ready for the Chrome Web Store, Microsoft Edge Add-ons, or unpacked sideloading (`browser_specific_settings` omitted to avoid Chromium manifest warnings).
+- `yts-navigation-assistant-v<version>-firefox.xpi` — Ready for Firefox Add-ons (AMO) signing/submission or Firefox installation (retains `browser_specific_settings.gecko`).
+- `SHA256SUMS.txt` — SHA-256 checksums for verifying release archives (`cd dist && shasum -a 256 -c SHA256SUMS.txt`).
